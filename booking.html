@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve Your Stay — The Rajmahal Palace</title>
+<meta name="description" content="Reserve your stay at The Rajmahal Palace, Udaipur — pay by UPI QR or direct bank transfer, upload your payment screenshot, and your suite is reserved instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-word"></div>
+  <div class="preloader-line"><span></span></div>
+  <div class="preloader-count">00%</div>
+</div>
+
+<div id="site-header"></div>
+
+<section class="page-hero" style="height:42vh; min-height:300px;">
+  <div class="media-frame scrim-strong">
+    <img src="assets/img/elephant-statue-pool.jpg" alt="The royal pool at The Rajmahal Palace at sunset">
+  </div>
+  <div class="page-hero-content">
+    <p class="eyebrow eyebrow--inverse">Reservations</p>
+    <h1 style="color:var(--ivory);" class="mt-16">Reserve Your Stay</h1>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="wrap grid-2" style="align-items:flex-start;">
+
+    <!-- ---------------- Booking details form ---------------- -->
+    <div data-reveal="left">
+      <p class="eyebrow">Step One</p>
+      <h2 class="mt-16">Your Details</h2>
+      <form id="bookingForm" class="mt-40" onsubmit="return false;">
+        <div class="field"><label for="fSuite">Suite</label><select id="fSuite"></select></div>
+        <div class="field-row">
+          <div class="field"><label for="fCheckin">Check-in</label><input id="fCheckin" type="date" required></div>
+          <div class="field"><label for="fCheckout">Check-out</label><input id="fCheckout" type="date" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fGuests">Guests</label>
+            <select id="fGuests">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+          <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="tel" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fName">Full Name</label><input id="fName" type="text" required></div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email"></div>
+        </div>
+        <div class="field"><label for="fNotes">Special Requests</label><textarea id="fNotes" placeholder="Anniversary, dietary needs, airport pickup time…"></textarea></div>
+      </form>
+
+      <div class="summary-box mt-40">
+        <div class="summary-row"><span>Suite</span><span id="sumSuite">—</span></div>
+        <div class="summary-row"><span>Nights</span><span id="sumNights">—</span></div>
+        <div class="summary-row"><span>Rate / night</span><span id="sumRate">—</span></div>
+        <div class="summary-row"><span>Estimated total</span><span id="sumTotal">—</span></div>
+        <div class="summary-row total"><span>Deposit due now</span><span id="sumDeposit">—</span></div>
+      </div>
+      <div class="status-msg" id="availabilityMsg"></div>
+      <p class="body-text mt-16" style="font-size:.85rem;">The deposit secures your suite; the balance is settled at check-out. Full amount is refundable up to 7 days before arrival.</p>
+    </div>
+
+    <!-- ---------------- Payment method ---------------- -->
+    <div data-reveal="right">
+      <p class="eyebrow">Step Two</p>
+      <h2 class="mt-16">Complete Your Reservation</h2>
+
+      <div class="pay-toggle mt-40">
+        <button data-pay="whatsapp" class="is-active">WhatsApp</button>
+        <button data-pay="qr">UPI / QR</button>
+        <button data-pay="bank">Bank Transfer</button>
+      </div>
+
+      <!-- WhatsApp -->
+      <div id="panelWhatsapp">
+        <p class="body-text">Fastest way to confirm — we'll reply personally within the hour. No payment required to hold a provisional booking.</p>
+        <button id="sendWhatsapp" class="btn btn--solid btn--block mt-24">Send Booking via WhatsApp</button>
+      </div>
+
+      <!-- QR -->
+      <div id="panelQr" style="display:none;">
+        <p class="body-text">Scan with any UPI app — Google Pay, PhonePe, Paytm, or your bank's app. Pays directly into our bank account, no intermediary.</p>
+        <div class="qr-box mt-24">
+          <div id="qrCanvas"></div>
+          <p class="body-text" style="max-width:none;">Deposit amount: <strong id="qrAmount">—</strong></p>
+        </div>
+      </div>
+
+      <!-- Bank Transfer -->
+      <div id="panelBank" style="display:none;">
+        <p class="body-text">Transfer the deposit directly via NEFT/IMPS from your own banking app — no card details, no third party.</p>
+        <div class="summary-box mt-24" id="bankDetails"></div>
+      </div>
+
+      <!-- Shared: upload payment proof + submit for verification (UPI/Bank only) -->
+      <div id="confirmPaymentSection" class="mt-24" style="border-top:1px solid var(--line); padding-top:28px;">
+        <p class="eyebrow">Step Three</p>
+        <h3 class="mt-16" style="font-size:1.1rem;">Confirm Your Payment</h3>
+        <p class="body-text mt-16">Made the payment? Attach a screenshot below — your suite is reserved the moment you submit, while we verify the payment on our end.</p>
+        <div class="field mt-24">
+          <label for="fScreenshot">Payment Screenshot</label>
+          <input id="fScreenshot" type="file" accept="image/*" required>
+          <div id="screenshotPreview"></div>
+        </div>
+        <button id="submitBookingBtn" type="button" class="btn btn--solid btn--block mt-16">Submit Payment for Verification</button>
+      </div>
+
+      <div class="status-msg" id="bookingStatus"></div>
+
+      <div class="mt-64" style="border-top:1px solid var(--line); padding-top:28px;">
+        <p class="eyebrow">Prefer to Talk?</p>
+        <p class="body mt-16">Call <strong id="phoneInline"></strong> or write to <strong id="emailInline"></strong> — our reservations team can hold your suite while you decide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  document.getElementById("phoneInline").textContent = SITE_CONFIG.contact.phoneDisplay;
+  document.getElementById("emailInline").textContent = SITE_CONFIG.contact.email;
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+data/bookings.json
+data/audit.json
+data/rajmahal.db
+data/rajmahal.db-wal
+data/rajmahal.db-shm
+uploads/*
+!uploads/.gitkeep
+tests/.tmp-data/
+tests/.tmp-data-rbac/
+tests/.tmp-data-migrate/

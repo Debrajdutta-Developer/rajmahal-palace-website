@@ -1,0 +1,24 @@
+name: Keep Render backend awake
+
+# Pings /health every 5 minutes so Render's free-tier instance never
+# goes idle. Requires nothing but this repo being on GitHub — no
+# UptimeRobot account, no server of your own to run a cron job on.
+#
+# Note: GitHub only guarantees scheduled workflows run within a few
+# minutes of the scheduled time, not to the second, and can delay them
+# further during high load on GitHub's own infrastructure. In practice
+# this is still reliably well under Render's 15-minute idle timeout.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab to test
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health check
+        run: |
+          curl -sf -o /dev/null -w "Response: %{http_code}\n" \
+            https://your-render-url.onrender.com/health

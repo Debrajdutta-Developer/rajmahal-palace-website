@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms & Suites — The Rajmahal Palace</title>
+<meta name="description" content="Ninety-two rooms and suites at The Rajmahal Palace, Udaipur — from lake-view rooms to the private Maharaja Suite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-word"></div>
+  <div class="preloader-line"><span></span></div>
+  <div class="preloader-count">00%</div>
+</div>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="media-frame scrim-strong">
+    <img src="assets/img/bedroom-detail.jpg" alt="Hand-painted suite interior at The Rajmahal Palace">
+  </div>
+  <div class="page-hero-content">
+    <p class="eyebrow eyebrow--inverse">Rooms &amp; Suites</p>
+    <h1 style="color:var(--ivory);" class="mt-16">Ninety-Two Rooms, No Two Alike</h1>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="wrap">
+    <p class="lede center" data-reveal>Each of our rooms and suites carries its own history — hand-painted walls original to the 18th century, private jharokha balconies, and views that shift with the lake's light through the day.</p>
+  </div>
+</section>
+
+<section class="section-pad-sm" id="suiteList">
+  <!-- injected by script -->
+</section>
+
+<section class="section-pad bg-dark">
+  <div class="wrap grid-2">
+    <div data-reveal="left">
+      <p class="eyebrow eyebrow--inverse">Every Category Includes</p>
+      <h2 class="mt-16">The particulars, taken care of</h2>
+    </div>
+    <div data-reveal="right">
+      <ul style="display:grid; grid-template-columns:1fr 1fr; gap:16px 24px;">
+        <li class="body-text">Airport &amp; station transfers</li>
+        <li class="body-text">Daily breakfast, served in-room or at the Durbar Hall</li>
+        <li class="body-text">Access to the royal pool &amp; gardens</li>
+        <li class="body-text">Evening Rajasthani lounge &amp; folk music</li>
+        <li class="body-text">Turndown service with rose petals</li>
+        <li class="body-text">24-hour butler call</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="wrap center" data-reveal>
+    <h2>Ready to choose your suite?</h2>
+    <p class="lede center mt-16">Reserve directly with the palace — by card, UPI, or a quick message on WhatsApp.</p>
+    <a href="booking.html" class="btn btn--solid mt-40">Reserve Your Stay</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const list = document.getElementById("suiteList");
+  list.innerHTML = SITE_CONFIG.suites.map((s, i) => `
+    <div class="wrap section-pad-sm" id="${s.id}">
+      <div class="grid-2" style="${i % 2 === 1 ? 'direction:rtl;' : ''}">
+        <div style="direction:ltr;" class="media-frame" data-reveal>
+          <img src="${s.img}" alt="${s.name}" style="aspect-ratio:4/3; object-fit:cover;">
+        </div>
+        <div style="direction:ltr;" data-reveal="${i % 2 === 1 ? 'left' : 'right'}">
+          <p class="eyebrow">${s.tagline}</p>
+          <h2 class="mt-16">${s.name}</h2>
+          <p class="body mt-16">${s.desc}</p>
+          <div class="flex mt-24" style="gap:28px;">
+            <div><div class="badge">${s.size}</div></div>
+            <div><div class="badge">${s.occupancy}</div></div>
+            <div><div class="badge">${s.roomCount} rooms of this type</div></div>
+          </div>
+          <ul class="mt-24" style="display:flex; flex-direction:column; gap:10px;">
+            ${s.features.map(f => `<li class="body-text" style="font-size:.92rem;">— ${f}</li>`).join("")}
+          </ul>
+          <div class="flex between mt-40" style="flex-wrap:wrap; gap:20px;">
+            <div class="price" style="font-size:1.4rem;">₹${s.price.toLocaleString("en-IN")}<span style="font-size:.75rem; color:var(--text-muted); font-family:var(--font-body);"> / night</span></div>
+            <a href="booking.html" class="btn">Reserve This Suite</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${i < SITE_CONFIG.suites.length - 1 ? '<div class="wrap"><hr class="hr-gold"></div>' : ''}
+  `).join("");
+</script>
+</body>
+</html>

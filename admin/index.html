@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservations Dashboard — The Rajmahal Palace</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ---------------- Login ---------------- -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <h1>Reservations</h1>
+    <p>The Rajmahal Palace — admin dashboard</p>
+    <form id="loginForm">
+      <label for="loginPassword">Admin Password</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password">
+      <button type="submit">Log In</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ---------------- Dashboard ---------------- -->
+<div id="dashboard" style="display:none;">
+  <div class="dash-header">
+    <div class="brand">RAJ<span>MAHAL</span> — Reservations</div>
+    <div class="actions">
+      <span id="emailStatus" style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(247,241,230,.55);"></span>
+      <button id="refreshBtn">Refresh</button>
+      <button id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <div class="stats-row">
+      <div class="stat-card"><div class="n" id="statTotal">0</div><div class="label">Total Bookings</div></div>
+      <div class="stat-card"><div class="n" id="statPending">0</div><div class="label">Pending Verification</div></div>
+      <div class="stat-card"><div class="n" id="statConfirmed">0</div><div class="label">Confirmed</div></div>
+      <div class="stat-card"><div class="n" id="statRevenue">₹0</div><div class="label">Confirmed Revenue</div></div>
+      <div class="stat-card"><div class="n" id="statArriving">0</div><div class="label">Arriving This Week</div></div>
+    </div>
+
+    <div class="filters">
+      <input id="searchInput" type="text" placeholder="Search by guest name, suite, phone, or email…">
+      <select id="statusFilter">
+        <option value="all">All Statuses</option>
+        <option value="PENDING">Pending</option>
+        <option value="CONFIRMED">Confirmed</option>
+        <option value="CHECKED_IN">Checked In</option>
+        <option value="CHECKED_OUT">Checked Out</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="CANCELLED">Cancelled</option>
+        <option value="NO_SHOW">No-Show</option>
+        <option value="EXPIRED">Expired</option>
+      </select>
+      <button class="refresh-btn" id="filterRefreshBtn">Refresh</button>
+      <button class="refresh-btn" id="auditToggle" style="background:transparent; color:var(--maroon); border:1px solid var(--line);">Audit Log</button>
+    </div>
+
+    <div id="auditPanel" style="display:none; margin-bottom:20px;">
+      <div class="table-wrap">
+        <table style="min-width:0;">
+          <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="auditBody"><tr><td colspan="4"><div class="empty-state">Loading…</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Contact</th>
+            <th>Suite</th>
+            <th>Room</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Guests</th>
+            <th>Deposit</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody">
+          <tr><td colspan="11"><div class="empty-state">Loading…</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ---------------- Screenshot modal ---------------- -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <img id="modalImg" src="" alt="Payment screenshot">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

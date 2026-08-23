@@ -1,0 +1,25 @@
+{
+  "name": "rajmahal-palace-backend",
+  "version": "1.0.0",
+  "description": "Booking + payment-verification backend for The Rajmahal Palace — no card gateway, file-based storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/unit.test.js && node tests/integration.test.js && node tests/rbac_and_guest.test.js && node tests/migrate.test.js && node tests/admin_management.test.js",
+    "test:unit": "node tests/unit.test.js",
+    "test:integration": "node tests/integration.test.js",
+    "test:rbac": "node tests/rbac_and_guest.test.js",
+    "test:migrate": "node tests/migrate.test.js",
+    "test:admin": "node tests/admin_management.test.js",
+    "migrate:dry-run": "node scripts/migrate.js --dry-run",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.14"
+  }
+}

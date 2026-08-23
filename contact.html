@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — The Rajmahal Palace</title>
+<meta name="description" content="Get in touch with The Rajmahal Palace, Udaipur — phone, email, address and directions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-word"></div>
+  <div class="preloader-line"><span></span></div>
+  <div class="preloader-count">00%</div>
+</div>
+
+<div id="site-header"></div>
+
+<section class="page-hero" style="height:42vh; min-height:300px;">
+  <div class="media-frame scrim-strong">
+    <img src="assets/img/jali-screens.jpg" alt="Marble jali screens at The Rajmahal Palace">
+  </div>
+  <div class="page-hero-content">
+    <p class="eyebrow eyebrow--inverse">Contact</p>
+    <h1 style="color:var(--ivory);" class="mt-16">Reach the Palace Directly</h1>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="wrap grid-2">
+    <div data-reveal="left">
+      <p class="eyebrow">Speak With Us</p>
+      <h2 class="mt-16">Call, write, or message on WhatsApp</h2>
+      <p class="body mt-24">Our reservations desk is on hand daily, 8am – 9pm IST, for bookings, special requests, and anything you'd like arranged ahead of your stay.</p>
+
+      <div class="mt-40" style="display:flex; flex-direction:column; gap:20px;">
+        <a href="tel:+" id="callLink" class="flex" style="font-family:var(--font-display); font-size:1.4rem;">
+          <span class="gold-text">☎</span> <span id="phoneText"></span>
+        </a>
+        <a href="mailto:" id="mailLink" class="flex" style="font-family:var(--font-display); font-size:1.3rem;">
+          <span class="gold-text">✉</span> <span id="emailText"></span>
+        </a>
+        <a href="#" id="waLink" target="_blank" rel="noopener" class="flex" style="font-family:var(--font-display); font-size:1.2rem;">
+          <span class="gold-text">💬</span> WhatsApp Us
+        </a>
+      </div>
+
+      <div class="mt-40">
+        <p class="eyebrow">Address</p>
+        <p class="body mt-16" id="addressText"></p>
+      </div>
+    </div>
+
+    <div data-reveal="right">
+      <form id="enquiryForm">
+        <div class="field"><label for="cName">Full Name</label><input id="cName" type="text" required></div>
+        <div class="field-row">
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" required></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email"></div>
+        </div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="Tell us about your stay — dates, occasion, any requests."></textarea></div>
+        <button type="submit" class="btn btn--solid btn--block">Send via WhatsApp</button>
+        <div class="status-msg" id="enquiryStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad-sm bg-alt">
+  <div class="wrap">
+    <div class="media-frame" style="aspect-ratio:21/9;" data-reveal>
+      <iframe title="Map location" src="" id="mapFrame" style="width:100%; height:100%; border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const c = SITE_CONFIG.contact;
+  document.getElementById("callLink").href = "tel:+" + c.phoneDigits;
+  document.getElementById("phoneText").textContent = c.phoneDisplay;
+  document.getElementById("mailLink").href = "mailto:" + c.email;
+  document.getElementById("emailText").textContent = c.email;
+  document.getElementById("waLink").href = "https://wa.me/" + c.phoneDigits;
+  document.getElementById("addressText").textContent = c.address;
+  document.getElementById("mapFrame").src = "https://www.google.com/maps?q=" + encodeURIComponent(c.mapEmbedQuery) + "&output=embed";
+
+  document.getElementById("enquiryForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("cName").value.trim();
+    const phone = document.getElementById("cPhone").value.trim();
+    const msg = document.getElementById("cMsg").value.trim();
+    const status = document.getElementById("enquiryStatus");
+    if (!name || !phone || !msg) {
+      status.textContent = "Please fill in your name, phone, and message.";
+      status.className = "status-msg is-visible error";
+      return;
+    }
+    const text = `Enquiry from website\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+    window.open(`https://wa.me/${c.phoneDigits}?text=${encodeURIComponent(text)}`, "_blank");
+    status.textContent = "Opening WhatsApp with your message filled in.";
+    status.className = "status-msg is-visible success";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rajmahal Palace — A Lake Palace Hotel, Udaipur</title>
+<meta name="description" content="A private island of marble, gold and water on Lake Pichola. Reserve your stay at The Rajmahal Palace, Udaipur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="assets/img/hero-poster.jpg">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-word"></div>
+  <div class="preloader-line"><span></span></div>
+  <div class="preloader-count">00%</div>
+</div>
+
+<div id="site-header"></div>
+
+<!-- ================= HERO — signature scroll-scrubbed sequence ================= -->
+<section class="hero" id="heroScrub">
+  <img src="assets/img/hero-poster.jpg" alt="Aerial view of The Rajmahal Palace on Lake Pichola at dawn" class="hero-poster-fallback" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+  <video id="heroScrubVideo" src="assets/video/hero-aerial.mp4" poster="assets/img/hero-poster.jpg" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+  <div class="hero-content">
+    <p class="eyebrow">Udaipur, Rajasthan</p>
+    <h1 data-split-reveal>Where Kings Once Dreamed</h1>
+    <p class="lede">Now, you will. A private island palace afloat on Lake Pichola, ninety-two suites deep in marble, gold leaf and four centuries of quiet ceremony.</p>
+    <div class="mt-40">
+      <a href="booking.html" class="btn btn--inverse">Reserve Your Stay</a>
+    </div>
+  </div>
+  <div class="scrub-progress" style="position:absolute; right:28px; top:50%; transform:translateY(-50%); width:1px; height:180px; background:rgba(247,241,230,0.2); z-index:2;">
+    <span style="display:block; width:100%; height:100%; background:var(--gold-bright); transform-origin:top; transform:scaleY(0);"></span>
+  </div>
+  <div class="hero-scroll-cue"><span>Scroll to Descend</span><div class="line"><span></span></div></div>
+</section>
+
+<!-- ================= INTRODUCTION ================= -->
+<section class="section-pad">
+  <div class="wrap grid-2">
+    <div data-reveal="left">
+      <p class="eyebrow">The Property</p>
+      <h2 class="mt-16">A palace built for kings, kept for guests</h2>
+    </div>
+    <div data-reveal="right">
+      <p class="lede">Raised in <span class="num" id="introYear"></span> as a summer retreat for the Mewar court, The Rajmahal Palace was quietly restored and opened as a private hotel — every dome, jali screen and courtyard fountain kept exactly as the royal family left it.</p>
+      <a href="experience.html" class="link-underline mt-24" style="display:inline-block; font-size:13px; letter-spacing:.1em; text-transform:uppercase;">Discover the Experience →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DURBAR HALL — stats + video ================= -->
+<section class="section-pad bg-dark">
+  <div class="wrap grid-2">
+    <div class="media-frame" style="aspect-ratio:4/5; order:2;" data-reveal>
+      <video src="assets/video/lobby-glide.mp4" poster="assets/img/lobby-dome-ceiling.jpg" muted playsinline loop preload="none" data-autoplay-loop></video>
+    </div>
+    <div style="order:1;">
+      <p class="eyebrow eyebrow--inverse">The Durbar Hall</p>
+      <h2 class="mt-16">A dome of gold leaf above every arrival</h2>
+      <p class="body mt-16">Guests are received beneath a hand-frescoed dome that has watched over the palace's threshold for centuries, its arches opening straight onto the lake.</p>
+      <div class="stat-row mt-64" data-reveal-group>
+        <div class="stat"><div class="n"><span data-count="1743">0</span></div><div class="label">Year Founded</div></div>
+        <div class="stat"><div class="n"><span data-count="92">0</span></div><div class="label">Royal Suites</div></div>
+        <div class="stat"><div class="n"><span data-count="14">0</span></div><div class="label">Acres of Gardens</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUITES TEASER ================= -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="flex between mb-40" style="align-items:flex-end;">
+      <div data-reveal="left">
+        <p class="eyebrow">Rooms &amp; Suites</p>
+        <h2 class="mt-16">Ninety-two rooms, no two alike</h2>
+      </div>
+      <a href="suites.html" class="link-underline" style="font-size:13px; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap;" data-reveal="right">View All Suites →</a>
+    </div>
+    <div class="grid-3" id="homeSuiteCards" data-reveal-group></div>
+  </div>
+</section>
+
+<!-- ================= POOL & GARDENS — signature arch reveal ================= -->
+<section style="position:relative; height:100vh; min-height:520px; overflow:hidden;" data-reveal>
+  <div class="media-frame scrim-strong" style="position:absolute; inset:0;">
+    <video src="assets/video/pool-waterlevel.mp4" poster="assets/img/elephant-statue-pool.jpg" muted playsinline loop preload="none" data-autoplay-loop></video>
+  </div>
+  <div class="hero-content" style="position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <p class="eyebrow eyebrow--inverse">Pool &amp; Gardens</p>
+    <h2 class="mt-16" style="color:var(--ivory);">Stillness, marigold, dawn</h2>
+    <p class="lede mt-16" style="color:rgba(247,241,230,.82);">A marble infinity pool bordered by carved elephants, framed by fourteen acres of Mughal-style courtyard gardens.</p>
+    <a href="experience.html" class="btn btn--inverse mt-40">Explore the Grounds</a>
+  </div>
+</section>
+
+<!-- ================= GALLERY TEASER ================= -->
+<section class="section-pad bg-alt">
+  <div class="wrap">
+    <div class="center" style="max-width:640px;" data-reveal>
+      <p class="eyebrow">In Pictures &amp; Film</p>
+      <h2 class="mt-16">Every corridor, told in light</h2>
+    </div>
+    <div class="grid-3 mt-64" data-reveal-group>
+      <div class="media-frame" style="aspect-ratio:3/4;"><img src="assets/img/jali-screens.jpg" alt="Marble jali screens casting shadow"></div>
+      <div class="media-frame" style="aspect-ratio:3/4;"><img src="assets/img/bedroom-detail.jpg" alt="Hand-painted palace bedroom"></div>
+      <div class="media-frame" style="aspect-ratio:3/4;"><img src="assets/img/courtyard-canals.jpg" alt="Courtyard gardens with water canals"></div>
+    </div>
+    <div class="center mt-64"><a href="gallery.html" class="btn">View Full Gallery</a></div>
+  </div>
+</section>
+
+<!-- ================= NIGHT FINALE / CTA ================= -->
+<section style="position:relative; height:90vh; min-height:520px; overflow:hidden; color:var(--ivory);" data-reveal>
+  <div class="media-frame scrim-strong" style="position:absolute; inset:0;">
+    <video src="assets/video/night-finale.mp4" poster="assets/img/palace-dawn-aerial.jpg" muted playsinline loop preload="none" data-autoplay-loop></video>
+  </div>
+  <div class="hero-content" style="position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <h2 data-split-reveal style="color:var(--ivory);">Some places you visit. This one, you remember.</h2>
+    <a href="booking.html" class="btn btn--inverse mt-40">Reserve Your Stay</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById("introYear").textContent = SITE_CONFIG.yearFounded;
+
+  document.getElementById("homeSuiteCards").innerHTML = SITE_CONFIG.suites.map(s => `
+    <a href="suites.html#${s.id}" class="card suite-card">
+      <div class="thumb"><img src="${s.img}" alt="${s.name}" loading="lazy"></div>
+      <div class="body">
+        <h3>${s.name}</h3>
+        <p class="body-text mt-8" style="font-size:.9rem;">${s.tagline}</p>
+        <div class="price mt-16">From ₹${s.price.toLocaleString("en-IN")}<span style="font-size:.7rem; color:var(--text-muted); font-family:var(--font-body);">/night</span></div>
+      </div>
+    </a>`).join("");
+</script>
+</body>
+</html>
